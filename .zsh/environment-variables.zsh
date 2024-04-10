@@ -11,3 +11,4 @@ export PKG_CONFIG_PATH="/usr/local/opt/openssl@3/lib/pkgconfig"
 export repos="$HOME/Development/repos/"
 export PATH="$PATH:$HOME/.dotnet/tools"
 export APPDATA="$HOME"
+export PYTHON=/usr/bin/python3

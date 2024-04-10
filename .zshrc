@@ -1,4 +1,5 @@
-
+# CodeWhisperer pre block. Keep at the top of this file.
+[[ -f "${HOME}/Library/Application Support/codewhisperer/shell/zshrc.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/codewhisperer/shell/zshrc.pre.zsh"
 ZSH_THEME="robbyrussell"
 DOT_FILES_DIR="$(dirname "$(readlink -f ~/.zshrc)")"
 [[ -f $DOT_FILES_DIR/.zsh/environment-variables.zsh ]] && source $DOT_FILES_DIR/.zsh/environment-variables.zsh && echo "Environment Variables Loaded"
@@ -19,3 +20,10 @@ create_gcp_dir_if_not_exists
 create_microsoft_symbolic_link
 source_zsh_recursive "$DOT_FILES_DIR/.zsh/functions"
 clear_terminal
+
+# CodeWhisperer post block. Keep at the bottom of this file.
+[[ -f "${HOME}/Library/Application Support/codewhisperer/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/codewhisperer/shell/zshrc.post.zsh"
+
+
+# Load Angular CLI autocompletion.
+source <(ng completion script)

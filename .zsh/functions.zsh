@@ -3,6 +3,7 @@ source $DOT_FILES_DIR/.zsh/functions
 function colormap() {
   for i in {0..255}; do print -Pn "%K{$i}  %k%F{$i}${(l:3::0:)i}%f " ${${(M)$((i%6)):#3}:+$'\n'}; done
 }
+
 function create_secrets_dir_if_not_exists(){
   if [ ! -d $SCRETS_DIR ]; then
     mkdir $SCRETS_DIR
@@ -56,6 +57,7 @@ function create_microsoft_symbolic_link(){
       fi
   fi
 }
+
 function create_gcp_dir_if_not_exists(){
   if [ ! -d $GCP_DIR ]; then
     mkdir -p $GCP_DIR
