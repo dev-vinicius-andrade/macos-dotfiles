@@ -107,3 +107,6 @@ function source_zsh_recursive() {
 function clear_terminal(){
   clear
 }
+function edit_dot_files(){
+  nvim ~/macos-dotfiles/
+}
