@@ -91,48 +91,6 @@ local function diagnostics_keymaps()
 		desc = "Open diagnostic [Q]uickfix list",
 	})
 end
-local function function_terminal_keymaps()
-	keymap.set("n", "<leader>oterm", "<cmd>ToggleTerm<cr>", {
-		desc = "Toogle Horizontal Terminal",
-		noremap = true,
-		silent = true,
-	})
-	keymap.set("n", "<leader>otermf", "<cmd>ToggleTerm direction=float<cr>", {
-		desc = "Toogle Floating terminal",
-		noremap = true,
-		silent = true,
-	})
-	keymap.set("n", "<leader>otermv", "<cmd>ToggleTerm direction=vertical<cr>", {
-		desc = "Toogle Vertical Terminal",
-		noremap = true,
-		silent = true,
-	})
-
-	keymap.set("t", "<Esc>", [[<C-\><C-n>]], {
-		desc = "Switch to last buffer",
-	})
-	keymap.set("t", "<C-<Tab>>", [[<C-\><C-n><C-w>gT]], {
-		desc = "Switch to next buffer",
-	})
-	keymap.set("t", "<C-<S-Tab>>", [[<C-\><C-n><C-w>gT]], {
-		desc = "Switch to previous buffer",
-	})
-	keymap.set("t", "<C-t>", [[<C-\><C-n>:tabnew<CR>]], {
-		desc = "Open new tab",
-	})
-	keymap.set("t", "<C-h>", "<cmd>wincmd h<CR>", {
-		desc = "Move to left window",
-	})
-	keymap.set("t", "<C-j>", "<cmd>wincmd j<CR>", {
-		desc = "Move to down window",
-	})
-	keymap.set("t", "<C-k>", "<cmd>wincmd k<CR>", {
-		desc = "Move to up window",
-	})
-	keymap.set("t", "<C-l>", "<cmd>wincmd l<CR>", {
-		desc = "Move to right window",
-	})
-end
 local function noice_keymaps()
 	keymap.set("n", "<leader>nd", "<cmd>NoiceDismiss<CR>", {
 		desc = "Dismiss noice",
@@ -296,12 +254,6 @@ local function window_size_keymaps()
 	keymap.set("n", "<C-Down>", ":resize +2<CR>")
 	keymap.set("n", "<C-Left>", ":vertical resize -2<CR>")
 	keymap.set("n", "<C-Right>", ":vertical resize +2<CR>")
-
-	-- terminal
-	keymap.set("t", "<C-Up>", "<cmd>resize -2<CR>")
-	keymap.set("t", "<C-Down>", "<cmd>resize +2<CR>")
-	keymap.set("t", "<C-Left>", "<cmd>vertical resize -2<CR>")
-	keymap.set("t", "<C-Right>", "<cmd>vertical resize +2<CR>")
 end
 local function return_to_normal_mode()
 	keymap.set("i", "jj", "<ESC>", { noremap = true, silent = true, desc = "Return to normal mode" })
@@ -328,7 +280,6 @@ return {
 		file_explorer_keymaps()
 		move_content_up_and_down_keymaps()
 		diagnostics_keymaps()
-		function_terminal_keymaps()
 		noice_keymaps()
 		debugging_keymaps()
 		identention_keymaps()
