@@ -1,6 +1,6 @@
 #! /bin/zsh
 function install_package() {
-    if brew list -1 | grep -q "^$1\$"; then
+    if brew list --formula -1 | grep -q "^$1\$"; then
         echo "$1 is already installed"
     else
         brew install $1
@@ -9,7 +9,7 @@ function install_package() {
 function install_packages(){
   install_package "neovim"
   install_package "ripgrep"
- install_package "delve"
+  install_package "delve"
 }
 function create_neovim_symbolic_links() {
     if [ ! -d ~/.config/nvim ]; then
@@ -20,6 +20,10 @@ function create_neovim_symbolic_links() {
     fi
     if [ -L ~/.config/nvim/init.lua ]; then
         # ask the user if they want to delete the existing file
+        if [ "$1" = "--skip" ]; then
+          echo "[-] Skipping fonts download: [-]"
+          return 1
+        fi  
         printf "\nSymbolic link already exists: $1\n"
         printf "Do you want to override it? [y/n]: "
         read -r answer
@@ -40,5 +44,11 @@ function create_neovim_symbolic_links() {
     fi
 
 }
-install_packages
-create_neovim_symbolic_links
+
+if [[ "$1" = "--skip" ]]; then
+  install_packages "--skip"
+  create_neovim_symbolic_links "--skip"
+else
+  create_neovim_symbolic_links  
+  create_neovim_symbolic_links  
+fi

@@ -32,15 +32,25 @@ install_nerd_fonts()
             download_and_install_fonts
         else
             echo "[-] Fonts already downloaded: [-]"
-            echo "[-] Do you want to download them again? [y/n]: [-]"
+            if [ "$1" = "--skip" ]; then
+                echo "[-] Skipping fonts download: [-]"
+                return
+            fi
+            echo "[-] Do you want to download them again? [y/n]: [n]"
             read -r answer
             if [ "$answer" = "y" ]; then
                 download_and_install_fonts
+            else
+              echo "[-] Skipping fonts download: [-]"
             fi
         fi
     fi
 }
-install_nerd_fonts
+if [[ "$1" = "--skip" ]]; then
+    install_nerd_fonts "--skip"
+else
+    install_nerd_fonts
+fi
 
 
 

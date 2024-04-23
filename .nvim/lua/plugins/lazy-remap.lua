@@ -303,6 +303,19 @@ local function window_size_keymaps()
 	keymap.set("t", "<C-Left>", "<cmd>vertical resize -2<CR>")
 	keymap.set("t", "<C-Right>", "<cmd>vertical resize +2<CR>")
 end
+local function return_to_normal_mode()
+	keymap.set("i", "jj", "<ESC>", { noremap = true, silent = true, desc = "Return to normal mode" })
+end
+local function deselect_visual_mode()
+	keymap.set("n", "<ESC>", "<cmd>nohlsearch<cr>", { noremap = true, silent = true, desc = "Deselect visual mode" })
+end
+local function tmux_navigation()
+	keymap.set("n", "C-h", ":TmuxNavigateLeft<CR>", { noremap = true, silent = true, desc = "Navigate left" })
+	keymap.set("n", "C-j", ":TmuxNavigateDown<CR>", { noremap = true, silent = true, desc = "Navigate down" })
+	keymap.set("n", "C-k", ":TmuxNavigateUp<CR>", { noremap = true, silent = true, desc = "Navigate up" })
+	keymap.set("n", "C-l", ":TmuxNavigateRight<CR>", { noremap = true, silent = true, desc = "Navigate right" })
+	keymap.set("n", "C-\\", ":TmuxNavigatePrevious<CR>", { noremap = true, silent = true, desc = "Navigate previous" })
+end
 return {
 	"codescovery/lazy-remap.nvim",
 	event = "VeryLazy",
@@ -325,5 +338,8 @@ return {
 		todo_comments_keymaps()
 		window_size_keymaps()
 		jump_to_end_of_word_keymaps()
+		return_to_normal_mode()
+		deselect_visual_mode()
+		tmux_navigation()
 	end,
 }

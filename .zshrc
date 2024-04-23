@@ -26,4 +26,6 @@ clear_terminal
 
 
 # Load Angular CLI autocompletion.
-source <(ng completion script)
+if [ -f /usr/local/lib/node_modules/@angular/cli/bin/ng ]; then
+  source <(/usr/local/lib/node_modules/@angular/cli/bin/ng completion zsh)
+fi

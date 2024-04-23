@@ -29,6 +29,10 @@ check_if_symbolic_link_or_file_exists_ask_if_override() {
 }
 
 zsh_create_symbolic_links() {
+    if [[ "$1" = "--skip" ]]; then
+      printf "\nSkip flag set, skipping creation of zsh symbolic links...\n"
+      return 1
+    fi
     printf "\nCreating zsh symbolic links...\n"
     check_if_symbolic_link_or_file_exists_ask_if_override .zshenv
     check_if_symbolic_link_or_file_exists_ask_if_override .zshrc
@@ -36,7 +40,11 @@ zsh_create_symbolic_links() {
 }
 
 run() {
-    zsh_create_symbolic_links
+    zsh_create_symbolic_links $1
 }
 
-run
+if [[ "$1" = "--skip" ]]; then
+    run "--skip"
+else
+    run
+fi

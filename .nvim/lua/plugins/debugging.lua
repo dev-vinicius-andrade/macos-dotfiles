@@ -1,4 +1,4 @@
-local adapters_directory = vim.o.path .. "lua/plugins/debugging/adapters/"
+local adapters_directory = vim.fn.stdpath("config") .. "/lua/plugins/debugging/adapters/"
 local function get_adaper_file_relative_path(adapter_file)
 	return adapter_file:match("lua/(.+)"):match("(.+).lua"):gsub("/", ".")
 end
@@ -8,7 +8,7 @@ local function load_adapter(adapter_file)
 	local adapter = require(relative_path)
 	return adapter
 end
-local function get_adapters_files(adapters_directory)
+local function get_adapters_files()
 	local handle = io.popen('ls "' .. adapters_directory .. '"')
 	if handle then
 		local adapters = {}
@@ -65,4 +65,4 @@ local function plugin_builder(adapter_files)
 	return plugin
 end
 
-return plugin_builder(get_adapters_files(adapters_directory))
+return plugin_builder(get_adapters_files())
