@@ -27,6 +27,8 @@ download_and_install_fonts()
 }
 install_nerd_fonts()
 {
+
+    printf "\n----------------------------------------------\n"
     if ! [ -x "$(command -v nerd_fonts)" ]; then
         if ! [ -d ~/.fonts ]; then
             download_and_install_fonts
@@ -45,6 +47,7 @@ install_nerd_fonts()
             fi
         fi
     fi
+    printf "\n----------------------------------------------\n"
 }
 if [[ "$1" = "--skip" ]]; then
     install_nerd_fonts "--skip"
